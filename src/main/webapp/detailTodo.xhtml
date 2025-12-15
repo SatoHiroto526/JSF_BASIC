@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+  <!-- h:headタグ -->
+  <h:head>
+    <title>ToDo詳細</title>
+  </h:head>
+    <!-- h:bodyタグ -->
+  <h:body>
+
+    <h1><h:outputText value="ID：#{detailTodo.todo.id}の詳細" /></h1>
+    <h3><h:outputText value="Todo詳細情報を表示します。" /></h3>
+    <h4><h:outputText value="ID：#{detailTodo.todo.id}" /></h4>
+    <h4><h:outputText value="Todo：#{detailTodo.todo.todo}" /></h4>
+
+    <br/><br/>
+    <h:link value="ToDo一覧画面へ" outcome="/list.xhtml" />
+
+  </h:body>
+</html>

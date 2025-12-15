@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<!-- フェースレットタグライブラリにHTMLタグライブラリとコアタグライブラリとフェースレットテンプレーティングタグライブラリを指定 -->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+  <!-- h:headタグ -->
+  <h:head>
+    <title>ホーム</title>
+  </h:head>
+    <!-- h:bodyタグ -->
+  <h:body>
+    <h1>ホーム画面：HTMLタグライブラリの実装方法の例</h1>
+
+    <hr />
+
+    <h2>フラッシュスコープからデータの取り出し</h2>
+    <!-- フラッシュスコープから値の取り出し：#{flash.キー} -->
+    <h3><h:outputText value="#{flash.success}" /></h3><br/>
+
+    <hr />
+
+    <h2>例外処理テスト</h2>
+    <!-- 故意に例外を発生させるボタン -->
+    <a href="http://localhost:8080/jsf/fac">404エラーテスト用</a><br/><br/>
+
+    <h:form id="InternalServerErrorTest">
+        <h:commandButton value="500エラーテスト用" action="#{exceptionBean.internalServerErrorExcrption()}" /><br/><br/>
+    </h:form>
+
+    <h:form id="OriginalExceptionTest">
+        <h:commandButton value="独自例外テスト用" action="#{exceptionBean.originalExcrption()}" /><br/><br/>
+    </h:form>
+
+    <hr />
+
+    <h2>JSFにおける画面遷移</h2>
+    <!-- JSFにおける静的な遷移 -->
+    <!-- h:commandButtonのactionで指定したlist.xhtmlへ遷移 -->
+    <h3>静的な画面遷移：h:form + h:commandButton + actionに遷移先のフェースレットページ指定</h3>
+    <h:form id="staticTransition">
+        <h:commandButton value="ToDo一覧へ" action="list.xhtml" /><br/><br/>
+    </h:form>
+    <!-- h:linkのoutcomeに指定する方法でも可 -->
+    <!-- ※JSFでは画面遷移に使用する文字列をoutcome値という -->
+    <h3>静的な画面遷移：h:link + outcomeに遷移先のフェースレットページ指定</h3>
+    <h:link value="ToDo一覧へ" outcome="list.xhtml" /><br/><br/>
+
+    <!-- JSFにおける動的な遷移 -->
+    <!-- h:commandButtonのactionにマネージドビーンのメソッドを記述し、遷移ロジックはそのメソッドに記述 -->
+    <h3>動的な画面遷移：h:form + h:commandButton + actionにマネージドビーンのメソッド指定</h3>
+    <h:form id="dynamicTransition">
+        <h:commandButton value="ToDo一覧へ" action="#{homeBean.goList()}" /><br/><br/>
+    </h:form>
+
+    <hr />
+
+    <h2>リソースの配置（IMG/JS/CSS）</h2>
+    <h3>webapp/resources/img配下を配置</h3>
+    <h:graphicImage library="img" name="JavaEE.png" id="img" /><br /><br />
+
+    <!-- target属性なしの場合タグを書いた場所に、target="head"の場合xhtmlタグのheadに、target="body"の場合xhtmlタグのbodyの最後に出力 -->
+    <h3>webapp/resources/js配下を配置</h3>
+    <h:outputScript library="js" name="script.js" id="js" target="body" />
+    <p>※上記画像にカーソルが当たった際に少しホバーするJavaScript</p><br />
+
+    <!-- h:outputStylesheetにtarget属性はなく、どこに書いてもヘッダーに出力 -->
+    <h3>webapp/resources/css配下を配置</h3>
+    <h:outputStylesheet library="css" name="style.css" id="css" />
+    <p>※上記画像を真ん中、200pxの正方形で配置するCSS</p><br />
+
+    <hr />
+
+    <h2>文字の出力：h:outputText</h2>
+    <h3>エスケープあり</h3>
+    <h:outputText value="#{homeBean.outputText}" /><br/><br/>
+
+    <h3>エスケープなし</h3>
+    <h:outputText value="#{homeBean.outputText}" escape="false" /><br/><br/>
+
+    <h2>ラベルの出力：h:outputLabel</h2>
+    <h:outputLabel value="#{homeBean.outputLabel}"/><br/><br/>
+
+    <h2>フォーマット定義で文字を出力：h:outputFormat</h2>
+    <h:outputFormat value="これは{0}です。" >
+        <f:param value="#{homeBean.outputFormat}" />
+    </h:outputFormat><br/><br/>
+
+    <h2>リンクを出力：h:outputLink</h2>
+    <!-- テーブル関連のタグで文字をレイアウトする場合やrendered属性で表示非表示を切り替えたい時などに使うらしい -->
+    <h:outputLink value="#{homeBean.outputLink}">リンク</h:outputLink><br />
+    
+    <hr />
+
+    <h2>リンクとボタン</h2>
+    <h3>h:commandLinkとh:commandButton</h3>
+    <h:form>
+        <h:commandLink value="ToDo一覧へ(commandLink)_xhtmlファイル指定" action="list.xhtml" /><br/><br/>
+        <h:commandButton value="ToDo一覧へ(commandButton)_xhtmlファイル指定" action="list.xhtml" /><br/><br/>
+        <h:commandLink value="ToDo一覧へ(commandLink)_メソッド指定" action="#{homeBean.goList()}" /><br/><br/>
+        <h:commandButton value="ToDo一覧へ(commandButton)_メソッド指定" action="#{homeBean.goList()}" /><br/><br/>
+    </h:form>
+
+    <h3>h:link</h3>
+    <p>最もシンプルな例</p>
+    <h:link value="ToDo一覧へ(link)_xhtmlファイル指定" outcome="list.xhtml" /><br/><br/>
+
+    <p>コンテキストルートからのパスを指定</p>
+    <h:link value="ToDo一覧へ(link)_コンテキストルートからのパス指定" outcome="/faces/list.xhtml" /><br/><br/>
+
+    <p>クエリ文字列を利用</p>
+    <h:link value="クエリ文字列使用" outcome="/faces/list.xhtml">
+        <f:param name="id" value="1" />
+    </h:link><br/><br/>
+    <!--
+    テーブルのその行のデータIDをクエリ文字列で渡して、詳細画面などに遷移する場合
+    <h:link value="#{row.title}" outcome="/list/detail">
+        <f:param name="id" value="#{row.id}" />
+    </h:link>
+    ↓出来上がり
+    <a href="/list/detail?id=1">サンプルタイトル</a>
+    -->
+
+    <h3>h:button</h3>
+    <h:button value="ToDo一覧へ(button)_xhtmlファイル指定" outcome="list.xhtml" /><br/>
+
+    <hr />
+
+    <h2>入力フォーム</h2>
+    <!-- h:inputFileはマルチパートフォームデータ形式でファイルをサーバーに送信するため、h:formにenctype="multipart/form-data"を指定する。 -->
+    <h:form enctype="multipart/form-data">
+
+        <h:outputLabel for="inputText" value="テキスト入力：" /><br/>
+        <h:inputText id="inputText" value="#{homeBean.inputText}" /><br/><br/>
+
+        <h:outputLabel for="inputTextarea" value="テキストエリア入力：" /><br/>
+        <h:inputTextarea id="inputTextarea" value="#{homeBean.inputTextarea}" rows="4" cols="40" /><br/><br/>
+
+
+        <h:outputLabel for="inputSecret" value="パスワード入力：" /><br/>
+        <h:inputSecret id="inputSecret" value="#{homeBean.inputSecret}" /><br/><br/>
+
+        <h:inputHidden id="inputHidden" value="#{homeBean.inputHidden}" />
+
+        <h:outputLabel for="inputFile" value="ファイルアップロード：" /><br/>
+        <h:inputFile id="inputFile" value="#{homeBean.inputFile}" /><br/><br/>
+
+        <h:commandButton value="送信" action="#{homeBean.submitForm()}" />
+
+    </h:form>
+
+    <hr />
+
+    <h2>選択フォーム</h2>
+    <h3>h:selectOneRedio、h:selectOneListBox、h:selectOneMenu</h3>
+    <h:form>
+
+        <h:outputLabel for="selectOneRadio" value="ラジオボタン：" /><br/>
+        <h:selectOneRadio id="selectOneRadio" value="#{homeBean.selectOneRadio}">
+            <f:selectItems value="#{homeBean.items}" />
+        </h:selectOneRadio><br /><br />
+
+        <h:outputLabel for="selectOneListbox" value="セレクトリスト：" /><br/>
+        <h:selectOneListbox id="selectOneListbox" value="#{homeBean.selectOneListbox}">
+            <f:selectItems value="#{homeBean.items}" />
+        </h:selectOneListbox><br /><br />
+
+        <h:outputLabel for="selectOneMenu" value="セレクトメニュー：" /><br/>
+        <h:selectOneMenu id="selectOneMenu" value="#{homeBean.selectOneMenu}">
+            <f:selectItems value="#{homeBean.items}" />
+        </h:selectOneMenu><br /><br />
+
+        <h:commandButton value="送信" action="#{homeBean.submitChoiceForm()}" />
+
+    </h:form>
+
+    <hr />
+
+    <h2>複数選択フォーム</h2>
+    <h3>h:selectManyCheckbox、h:selectManyListBox、h:selectManyMenu</h3>
+    <h:form>
+
+        <h:outputLabel for="selectManyCheckbox" value="複数選択ボタン：" /><br/>
+        <h:selectManyCheckbox id="selectManyCheckbox" value="#{homeBean.selectManyCheckbox}">
+            <f:selectItems value="#{homeBean.items}" />
+        </h:selectManyCheckbox><br /><br />
+
+        <h:outputLabel for="selectManyListbox" value="複数選択セレクトリスト：" /><br/>
+        <h:selectManyListbox id="selectManyListbox" value="#{homeBean.selectManyListbox}">
+            <f:selectItems value="#{homeBean.items}" />
+        </h:selectManyListbox><br /><br />
+
+        <h:outputLabel for="selectManyMenu" value="複数選択セレクトメニュー：" /><br/>
+        <h:selectManyMenu id="selectManyMenu" value="#{homeBean.selectManyMenu}">
+            <f:selectItems value="#{homeBean.items}" />
+        </h:selectManyMenu><br /><br />
+
+        <h:commandButton value="送信" action="#{homeBean.submitManyChoiceForm()}" />
+
+    </h:form>
+
+    <hr />
+
+    <h2>テーブル</h2>
+    <!-- ui:repeatタグを使用してListのサイズ分レコードを表示 -->
+    <h:outputText value="#{homeBean.tableList.size()}件のレコード" /><br/>
+    <table border="1">
+        <tr>
+            <th>#</th>
+            <th>フレームワーク</th>
+        </tr>
+        <ui:repeat var="row" value="#{homeBean.tableList}">
+            <tr>
+                <td><h:outputText value="#{row.id}" /></td>
+                <td><h:outputText value="#{row.framework}" /></td>
+            </tr>
+        </ui:repeat>
+    </table>
+
+  </h:body>
+</html>

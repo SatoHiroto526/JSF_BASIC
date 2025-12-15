@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- フェースレット（Facelet） -->
+<!DOCTYPE html>
+<!-- フェースレットタグライブラリにHTMLタグライブラリを指定 -->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+  <!-- h:headタグ -->
+  <h:head>
+    <title>ログイン</title>
+  </h:head>
+    <!-- h:bodyタグ -->
+  <h:body>
+
+    <!-- h:outputTextタグ -->
+    <h1><h:outputText value="ログイン" /></h1>
+
+    <!-- h:formタグ -->
+    <h:form>
+        <h:outputLabel for="username" value="ユーザー名：" />
+        <!-- LoginBean.javaのUser userのsetUsername()とマッピング -->
+        <!-- h:inputTextタグ：type=textに相当 -->
+        <h:inputText id="username" value="#{loginBean.user.username}" /><br/>
+
+        <h:outputLabel for="password" value="パスワード：" />
+        <!-- h:inputSecretタグ：type=passwordに相当 -->
+        <h:inputSecret id="password" value="#{loginBean.user.password}" /><br/>
+        <!-- h:messageタグ：入力フィールドとセットで使う -->
+        <!-- フィールドのidをforに指定 -->
+        <h:message for="password" style="color:red;" />
+
+        <!-- h:messagesタグ：グローバルメッセージ用 -->
+        <!-- 設定したすべてのメッセージを表示 -->
+        <!-- 下記のようにglobalOnly="true"を指定すると画面全体のメッセージになる -->
+        <h:messages globalOnly="true" style="color:red;" />
+
+        <!-- h:commandButtonタグ：type=submitに相当 -->
+        <!-- LoginBean.javaのlogin()を実行 --> 
+        <h:commandButton value="ログイン" action="#{loginBean.login}" />
+
+    </h:form>
+
+  </h:body>
+</html>
