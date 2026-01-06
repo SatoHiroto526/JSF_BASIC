@@ -1,7 +1,0 @@
-#img {
-    display: block;          /* ブロック化して中央寄せ可能に */
-    margin: 0 auto;          /* 左右中央寄せ */
-    width: 200px;
-    height: 200px;
-    object-fit: cover;       /* 画像を正方形にトリミング */
-}
